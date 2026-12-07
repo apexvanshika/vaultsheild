@@ -1,0 +1,31 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Git & IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Tests, frontend, & docs not needed in backend runtime image
+tests/
+frontend/
+AGENT_HANDOFF.md
+README.md
+requirements-dev.txt
+pyproject.toml
+render.yaml
+Dockerfile
+.dockerignore

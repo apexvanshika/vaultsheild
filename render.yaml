@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: promptshield-api
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: PROMPTSHIELD_ENVIRONMENT
+        value: production
+      - key: PROMPTSHIELD_DEBUG
+        value: "false"
+      - key: PROMPTSHIELD_LOG_LEVEL
+        value: INFO
+      - key: PROMPTSHIELD_REVIEW_THRESHOLD
+        value: "30"
+      - key: PROMPTSHIELD_BLOCK_THRESHOLD
+        value: "70"
+      - key: PROMPTSHIELD_MIN_FINDING_CONFIDENCE
+        value: "0.25"
+      - key: PROMPTSHIELD_MAX_INPUT_LENGTH
+        value: "32000"
+      - key: PROMPTSHIELD_MAX_REQUEST_BODY_BYTES
+        value: "65536"
+      - key: PROMPTSHIELD_CORS_ALLOWED_ORIGINS
+        value: "https://your-frontend.example.com"
+      - key: PROMPTSHIELD_RATE_LIMIT_ENABLED
+        value: "true"
+      - key: PROMPTSHIELD_RATE_LIMIT_REQUESTS
+        value: "60"
+      - key: PROMPTSHIELD_RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+      - key: PROMPTSHIELD_TRUST_PROXY_HEADERS
+        value: "true"
